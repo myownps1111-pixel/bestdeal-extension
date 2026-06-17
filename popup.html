@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      width: 240px;
+      padding: 16px;
+      font-family: -apple-system, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      margin: 0;
+    }
+    h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #38bdf8;
+      margin: 0 0 6px;
+    }
+    p {
+      font-size: 12px;
+      color: #94a3b8;
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+    button {
+      width: 100%;
+      padding: 9px;
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #7dd3fc; }
+    .status {
+      font-size: 11px;
+      color: #64748b;
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>BestDeal AI</h2>
+  <p>Visit any product page on Amazon, Flipkart, or Myntra — the panel opens automatically.</p>
+  <button onclick="injectPanel()">Open Panel Now</button>
+  <div class="status" id="status"></div>
+  <script>
+    function injectPanel() {
+      chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+        chrome.scripting.executeScript({
+          target: { tabId: tabs[0].id },
+          func: () => {
+            window.dispatchEvent(new CustomEvent('bestdeal-open'));
+          }
+        });
+        document.getElementById('status').textContent = 'Panel triggered!';
+      });
+    }
+  </script>
+</body>
+</html>

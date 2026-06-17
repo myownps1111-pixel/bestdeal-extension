@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+  <div id="app">
+    <div class="header">
+      <span class="logo">BestDeal AI</span>
+      <button class="close-btn" onclick="closeSidebar()">✕</button>
+    </div>
+
+    <div id="product-box" class="product-box hidden">
+      <div class="product-title" id="product-title">—</div>
+      <div class="detected-price">Detected price: <span id="detected-price">—</span></div>
+    </div>
+
+    <div id="loader" class="loader-box">
+      <div class="spinner"></div>
+      <div class="loader-text">Scanning prices...</div>
+    </div>
+
+    <div id="results" class="hidden">
+      <div class="section-label">Price comparison</div>
+      <div id="price-cards"></div>
+      <div id="verdict-box" class="verdict-box hidden">
+        <div class="verdict-label">AI recommendation</div>
+        <div class="verdict-text" id="verdict-text">—</div>
+        <div class="verdict-reason" id="verdict-reason">—</div>
+      </div>
+    </div>
+
+    <div id="error-box" class="error-box hidden">
+      Could not detect product. Please open a product page on Amazon, Flipkart, or Myntra.
+    </div>
+  </div>
+  <script src="sidebar.js"></script>
+</body>
+</html>
